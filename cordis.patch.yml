@@ -1,0 +1,7 @@
+# 网盘片库 · DSH 插件 bundle
+# cookiePath / dataDir / sitePort / siteHost / autoStart 都可在设置页里改；
+# 这里不写死本机路径，默认值见 src/config.js。
+- insert:
+    - id: dsh-pan-shelf
+      name: dsh-pan-shelf
+      config: {}

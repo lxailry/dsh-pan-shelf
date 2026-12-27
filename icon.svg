@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Pan shelf">
+  <rect width="64" height="64" rx="14" fill="#10171f"/>
+  <rect x="10" y="13" width="44" height="37" rx="7" fill="#1b2a3a"/>
+  <rect x="16" y="19" width="32" height="25" rx="4" fill="#0f1720"/>
+  <path d="M20 19v25M44 19v25" stroke="#f2b45c" stroke-width="2" stroke-dasharray="3 3"/>
+  <circle cx="32" cy="31.5" r="7" fill="none" stroke="#f2b45c" stroke-width="2.4"/>
+  <path d="M30 28l5 3.5-5 3.5z" fill="#f2b45c"/>
+  <rect x="14" y="45" width="36" height="4" rx="2" fill="#5bd6c0"/>
+</svg>

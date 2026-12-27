@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="robots" content="noindex, nofollow">
+  <title>网盘片库 · PanShelf</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="网盘片库首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="40" height="40">
+          <rect width="64" height="64" rx="14" fill="#10171f"/>
+          <rect x="10" y="13" width="44" height="37" rx="7" fill="#1b2a3a"/>
+          <rect x="16" y="19" width="32" height="25" rx="4" fill="#0f1720"/>
+          <path d="M20 19v25M44 19v25" stroke="#f2b45c" stroke-width="2" stroke-dasharray="3 3"/>
+          <circle cx="32" cy="31.5" r="7" fill="none" stroke="#f2b45c" stroke-width="2.4"/>
+          <path d="M30 28l5 3.5-5 3.5z" fill="#f2b45c"/>
+          <rect x="14" y="45" width="36" height="4" rx="2" fill="#5bd6c0"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>网盘片库</strong>
+        <small>PanShelf</small>
+      </span>
+    </a>
+    <div class="top-actions">
+      <span class="scan-stamp" id="stamp">正在读取片库…</span>
+      <button class="ghost-btn" id="refresh" type="button" title="重新拉取片库数据">刷新</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">QUARK DRIVE · CATALOG</p>
+        <h1>我的片架</h1>
+        <p class="lede">云盘里存了什么，一眼看完。</p>
+      </div>
+      <div class="stats" id="stats" aria-label="片库统计"></div>
+    </section>
+
+    <section class="browser" aria-label="片库浏览">
+      <div class="toolbar">
+        <label class="search">
+          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input id="search" type="search" placeholder="搜片名 / 文件夹 / 文件名…" autocomplete="off" spellcheck="false" aria-label="搜索片库">
+          <kbd>/</kbd>
+        </label>
+        <label class="sort-wrap">
+          <span>排序</span>
+          <select id="sort" aria-label="排序方式">
+            <option value="updated">最近更新</option>
+            <option value="size">体积最大</option>
+            <option value="count">视频最多</option>
+            <option value="name">名称 A→Z</option>
+          </select>
+        </label>
+      </div>
+
+      <nav class="chips" id="filters" aria-label="分类筛选"></nav>
+      <div class="result-line" id="resultLine"></div>
+
+      <section id="grid" class="grid" aria-live="polite"></section>
+      <div id="empty" class="empty" hidden>
+        <div class="empty-mark" aria-hidden="true">◌</div>
+        <h2 id="empty-title">这里还是空的</h2>
+        <p id="empty-text"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>PanShelf · 只读目录，不提供下载或播放链接</span>
+    <span id="footer-note">数据来自夸克网盘扫描</span>
+  </footer>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header class="modal-head">
+        <div class="modal-head-text">
+          <div class="modal-tags" id="modal-tags"></div>
+          <h2 id="modal-title"></h2>
+          <p class="modal-path" id="modal-path"></p>
+          <p class="modal-meta" id="modal-meta"></p>
+        </div>
+        <button class="icon-btn" id="modal-close" type="button" aria-label="关闭详情">×</button>
+      </header>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
