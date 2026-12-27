@@ -5,6 +5,7 @@
 window.__ModuleLoader__.load({
   id: 'dsh-pan-shelf',
   factory: (require) => {
+    const module = { exports: {} };
     const React = require('react');
     const h = React.createElement;
     const NS = 'pan-shelf';
